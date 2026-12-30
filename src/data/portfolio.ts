@@ -306,15 +306,15 @@ export const EDUCATION: EducationItem[] = [
 export const CONTACT_LINKS: ContactLink[] = [
   {
     id: 'email',
-    label: 'Email profesional',
-    value: 'contacto@bytemax.dev',
-    href: 'mailto:contacto@bytemax.dev',
+    label: 'Email de Contacto',
+    value: 'devmatiluna22@gmail.com',
+    href: 'mailto:devmatiluna22@gmail.com',
     note: 'Escribime para coordinar una reunión o análisis inicial.',
   },
   {
     id: 'github',
     label: 'GitHub',
-    value: 'github.com/bytemax-dev',
+    value: 'github.com/matiluna22',
     href: 'https://github.com',
     note: 'Repositorios, código y despliegue gratuito en GitHub Pages.',
   },
