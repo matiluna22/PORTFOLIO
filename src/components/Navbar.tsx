@@ -1,0 +1,168 @@
+import { useState } from 'react';
+import {
+  AppBar,
+  Box,
+  Button,
+  Container,
+  Drawer,
+  IconButton,
+  List,
+  ListItemButton,
+  ListItemText,
+  Stack,
+  Toolbar,
+  Tooltip,
+  Typography,
+} from '@mui/material';
+import { alpha } from '@mui/material/styles';
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
+import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
+import { BRAND, NAV_ITEMS } from '../data/portfolio';
+import { MONO_FONT } from '../theme/theme';
+import type { ColorMode } from '../types/portfolio';
+
+interface NavbarProps {
+  mode: ColorMode;
+  onToggleMode: () => void;
+}
+
+export function Navbar({ mode, onToggleMode }: NavbarProps) {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  return (
+    <>
+      <AppBar
+        position="sticky"
+        elevation={0}
+        color="transparent"
+        sx={(theme) => ({
+          backdropFilter: 'blur(14px)',
+          backgroundColor: alpha(theme.palette.background.default, 0.82),
+          borderBottom: `1px solid ${theme.palette.surface.border}`,
+        })}
+      >
+        <Container maxWidth="lg">
+          <Toolbar disableGutters sx={{ minHeight: 72, justifyContent: 'space-between' }}>
+            <Box
+              component="a"
+              href="#inicio"
+              sx={{
+                display: 'inline-flex',
+                flexDirection: 'column',
+                lineHeight: 1.05,
+                textDecoration: 'none',
+                color: 'text.primary',
+              }}
+            >
+              <Typography
+                component="span"
+                sx={{
+                  fontWeight: 800,
+                  fontSize: '1.22rem',
+                  letterSpacing: '-0.03em',
+                }}
+              >
+                {BRAND.shortMark}
+              </Typography>
+              <Typography
+                component="span"
+                sx={{
+                  fontFamily: MONO_FONT,
+                  fontSize: '0.68rem',
+                  fontWeight: 500,
+                  color: 'primary.main',
+                  letterSpacing: '0.02em',
+                }}
+              >
+                {BRAND.tagline}
+              </Typography>
+            </Box>
+
+            <Stack
+              direction="row"
+              spacing={0.5}
+              alignItems="center"
+              sx={{ display: { xs: 'none', md: 'flex' } }}
+            >
+              {NAV_ITEMS.map((item) => (
+                <Button
+                  key={item.href}
+                  href={item.href}
+                  color="inherit"
+                  sx={{
+                    color: 'text.secondary',
+                    fontSize: '0.9rem',
+                    px: 1.5,
+                    '&:hover': {
+                      color: 'text.primary',
+                      backgroundColor: 'surface.glow',
+                    },
+                  }}
+                >
+                  {item.label}
+                </Button>
+              ))}
+              <Tooltip title={mode === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}>
+                <IconButton onClick={onToggleMode} aria-label="Cambiar tema de color" sx={{ ml: 0.5 }}>
+                  {mode === 'dark' ? <LightModeOutlinedIcon fontSize="small" /> : <DarkModeOutlinedIcon fontSize="small" />}
+                </IconButton>
+              </Tooltip>
+              <Button href="#contacto" variant="contained" size="small" sx={{ ml: 1 }}>
+                Hablemos
+              </Button>
+            </Stack>
+
+            <Stack direction="row" spacing={0.5} alignItems="center" sx={{ display: { xs: 'flex', md: 'none' } }}>
+              <IconButton onClick={onToggleMode} aria-label="Cambiar tema de color">
+                {mode === 'dark' ? <LightModeOutlinedIcon fontSize="small" /> : <DarkModeOutlinedIcon fontSize="small" />}
+              </IconButton>
+              <IconButton onClick={() => setDrawerOpen(true)} aria-label="Abrir menú">
+                <MenuIcon />
+              </IconButton>
+            </Stack>
+          </Toolbar>
+        </Container>
+      </AppBar>
+
+      <Drawer
+        anchor="right"
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        PaperProps={{ sx: { width: 280, p: 2, backgroundColor: 'background.paper' } }}
+      >
+        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2, px: 1 }}>
+          <Typography variant="subtitle1" fontWeight={700}>
+            {BRAND.name}
+          </Typography>
+          <IconButton onClick={() => setDrawerOpen(false)} aria-label="Cerrar menú">
+            <CloseIcon fontSize="small" />
+          </IconButton>
+        </Stack>
+        <List>
+          {NAV_ITEMS.map((item) => (
+            <ListItemButton
+              key={item.href}
+              component="a"
+              href={item.href}
+              onClick={() => setDrawerOpen(false)}
+              sx={{ borderRadius: 2 }}
+            >
+              <ListItemText primary={item.label} />
+            </ListItemButton>
+          ))}
+        </List>
+        <Button
+          href="#contacto"
+          variant="contained"
+          fullWidth
+          onClick={() => setDrawerOpen(false)}
+          sx={{ mt: 2 }}
+        >
+          Hablemos
+        </Button>
+      </Drawer>
+    </>
+  );
+}
