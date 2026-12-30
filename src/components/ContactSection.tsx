@@ -3,6 +3,7 @@ import { alpha } from '@mui/material/styles';
 import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
 import CodeRoundedIcon from '@mui/icons-material/CodeRounded';
 import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
 import { CONTACT_LINKS } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
@@ -10,6 +11,7 @@ import { ScrollReveal } from './ScrollReveal';
 
 function getContactIcon(id: string) {
   if (id === 'email') return <MailOutlineRoundedIcon />;
+  if (id === 'whatsapp') return <WhatsAppIcon />;
   if (id === 'github') return <CodeRoundedIcon />;
   return <WorkOutlineRoundedIcon />;
 }
@@ -49,7 +51,7 @@ export function ContactSection() {
 
           <Grid container spacing={2.5} sx={{ mb: 4 }}>
             {CONTACT_LINKS.map((contact) => (
-              <Grid item xs={12} md={4} key={contact.id}>
+              <Grid item xs={12} sm={6} md={3} key={contact.id}>
                 <Card
                   sx={{
                     height: '100%',

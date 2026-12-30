@@ -8,7 +8,16 @@ import { ScrollReveal } from './ScrollReveal';
 
 export function EducationSection() {
   return (
-    <Box id="formacion" component="section" sx={{ py: { xs: 8, md: 11 } }}>
+    <Box
+      id="formacion"
+      component="section"
+      sx={{
+        py: { xs: 8, md: 11 },
+        backgroundColor: 'surface.subtle',
+        borderTop: '1px solid',
+        borderColor: 'surface.border',
+      }}
+    >
       <Container maxWidth="lg">
         <ScrollReveal>
           <SectionHeader

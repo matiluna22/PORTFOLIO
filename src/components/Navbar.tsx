@@ -22,7 +22,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { BRAND, NAV_ITEMS } from '../data/portfolio';
 import { MONO_FONT } from '../theme/theme';
 import type { ColorMode } from '../types/portfolio';
-import { HollowMaskLogo } from './HollowMaskLogo';
+import { GcLogo } from './GcLogo';
 
 interface NavbarProps {
   mode: ColorMode;
@@ -61,7 +61,7 @@ export function Navbar({ mode, onToggleMode }: NavbarProps) {
               }}
             >
               <Box className="brand-mask" sx={{ transition: 'transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1)' }}>
-                <HollowMaskLogo size={46} />
+                <GcLogo size={48} />
               </Box>
               <Box sx={{ display: 'flex', flexDirection: 'column', lineHeight: 1.04 }}>
                 <Typography

@@ -27,7 +27,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Servicios', href: '#servicios' },
   { label: 'Proyectos', href: '#proyectos' },
   { label: 'Stack', href: '#stack' },
-  { label: 'Metodología', href: '#metodologia' },
   { label: 'Formación', href: '#formacion' },
   { label: 'Contacto', href: '#contacto' },
 ];
@@ -315,7 +314,7 @@ export const CONTACT_LINKS: ContactLink[] = [
     id: 'github',
     label: 'GitHub',
     value: 'github.com/matiluna22',
-    href: 'https://github.com',
+    href: 'https://github.com/matiluna22',
     note: 'Repositorios, código y despliegue gratuito en GitHub Pages.',
   },
   {
@@ -324,5 +323,12 @@ export const CONTACT_LINKS: ContactLink[] = [
     value: 'https://www.linkedin.com/in/matias-luna-03a576459/',
     href: 'https://linkedin.com',
     note: 'Perfil profesional para empresas y recruiters.',
+  },
+  {
+    id: 'whatsapp',
+    label: 'WhatsApp',
+    value: '+54 9 342 440-0441',
+    href: 'https://wa.me/5493424400441',
+    note: 'Escribime directo por WhatsApp para coordinar una consulta.',
   },
 ];
