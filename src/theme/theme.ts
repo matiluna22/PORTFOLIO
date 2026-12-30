@@ -29,7 +29,7 @@ export function createPortfolioTheme(mode: ColorMode): Theme {
   const isDark = mode === 'dark';
 
   const primaryMain = isDark ? '#38BDF8' : '#0284C7';
-  const secondaryMain = isDark ? '#34D399' : '#059669';
+  const secondaryMain = isDark ? '#FB923C' : '#EA580C';
   const bgDefault = isDark ? '#0B1120' : '#F8FAFC';
   const bgPaper = isDark ? '#111827' : '#FFFFFF';
   const textPrimary = isDark ? '#F1F5F9' : '#0F172A';
@@ -47,8 +47,8 @@ export function createPortfolioTheme(mode: ColorMode): Theme {
       },
       secondary: {
         main: secondaryMain,
-        light: isDark ? '#6EE7B7' : '#34D399',
-        dark: isDark ? '#059669' : '#047857',
+        light: isDark ? '#FDBA74' : '#FB923C',
+        dark: isDark ? '#EA580C' : '#C2410C',
         contrastText: isDark ? '#0B1120' : '#FFFFFF',
       },
       background: {
@@ -65,7 +65,7 @@ export function createPortfolioTheme(mode: ColorMode): Theme {
         elevated: isDark ? '#152036' : '#FFFFFF',
         code: isDark ? '#070C17' : '#0F172A',
         border: borderColor,
-        glow: isDark ? alpha('#38BDF8', 0.12) : alpha('#0284C7', 0.08),
+        glow: isDark ? alpha('#38BDF8', 0.14) : alpha('#0284C7', 0.08),
       },
     },
     shape: {

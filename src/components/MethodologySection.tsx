@@ -5,6 +5,7 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { ENGINEERING_STANDARDS, WORKFLOW_STAGES } from '../data/portfolio';
 import { MONO_FONT } from '../theme/theme';
 import { SectionHeader } from './SectionHeader';
+import { ScrollReveal } from './ScrollReveal';
 
 export function MethodologySection() {
   return (
@@ -20,15 +21,18 @@ export function MethodologySection() {
       }}
     >
       <Container maxWidth="lg">
-        <SectionHeader
-          eyebrow="// metodología de trabajo"
-          title="Vibecoding con disciplina de ingeniería"
-          description="Trabajo con un flujo estructurado en 5 roles (PO → UX → DBA → Dev → Guardian). Así logro la velocidad de la programación asistida por IA sin resignar arquitectura, seguridad ni documentación."
-        />
+        <ScrollReveal>
+          <SectionHeader
+            eyebrow="// metodología de trabajo"
+            title="Vibecoding con disciplina de ingeniería"
+            description="Trabajo con un flujo estructurado en 5 roles (PO → UX → DBA → Dev → Guardian). Así logro la velocidad de la programación asistida por IA sin resignar arquitectura, seguridad ni documentación."
+          />
+        </ScrollReveal>
 
         <Grid container spacing={2} sx={{ mb: 5 }}>
           {WORKFLOW_STAGES.map((stage, idx) => (
             <Grid item xs={12} sm={6} md={2.4} key={stage.id}>
+              <ScrollReveal delay={idx * 50}>
               <Card
                 sx={{
                   height: '100%',
@@ -80,17 +84,40 @@ export function MethodologySection() {
                   </Box>
                 </CardContent>
               </Card>
+              </ScrollReveal>
             </Grid>
           ))}
         </Grid>
 
         <Grid container spacing={2.5}>
-          {ENGINEERING_STANDARDS.map((standard) => (
+          {ENGINEERING_STANDARDS.map((standard, idx) => (
             <Grid item xs={12} sm={6} key={standard.title}>
-              <Card sx={{ height: '100%', backgroundColor: 'background.paper' }}>
+              <ScrollReveal delay={idx * 55}>
+              <Card
+                sx={{
+                  height: '100%',
+                  backgroundColor: 'background.paper',
+                  transition: 'transform 0.2s ease, border-color 0.2s ease',
+                  '&:hover': {
+                    transform: 'translateY(-3px)',
+                    borderColor: 'secondary.main',
+                  },
+                  '&:hover .std-icon': {
+                    transform: 'scale(1.18) rotate(-8deg)',
+                  },
+                }}
+              >
                 <CardContent sx={{ p: 2.8 }}>
                   <Stack direction="row" spacing={1.5} alignItems="flex-start">
-                    <ShieldOutlinedIcon sx={{ color: 'secondary.main', mt: '2px', flexShrink: 0 }} />
+                    <ShieldOutlinedIcon
+                      className="std-icon"
+                      sx={{
+                        color: 'secondary.main',
+                        mt: '2px',
+                        flexShrink: 0,
+                        transition: 'transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                      }}
+                    />
                     <Box>
                       <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 0.5 }}>
                         {standard.title}
@@ -102,6 +129,7 @@ export function MethodologySection() {
                   </Stack>
                 </CardContent>
               </Card>
+              </ScrollReveal>
             </Grid>
           ))}
         </Grid>

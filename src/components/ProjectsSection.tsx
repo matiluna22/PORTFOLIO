@@ -18,6 +18,7 @@ import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import { PROJECTS } from '../data/portfolio';
 import { MONO_FONT } from '../theme/theme';
 import { SectionHeader } from './SectionHeader';
+import { ScrollReveal } from './ScrollReveal';
 
 export function ProjectsSection() {
   return (
@@ -33,15 +34,18 @@ export function ProjectsSection() {
       }}
     >
       <Container maxWidth="lg">
-        <SectionHeader
-          eyebrow="// proyectos finalizados"
-          title="Sitios web entregados y finalizados"
-          description="Hacé clic en la vista previa de cada proyecto para visitar el sitio web directamente. Todos cuentan con mantenimiento mensual, correcciones y backups diarios."
-        />
+        <ScrollReveal>
+          <SectionHeader
+            eyebrow="// proyectos finalizados"
+            title="Sitios web entregados y finalizados"
+            description="Hacé clic en la vista previa de cada proyecto para visitar el sitio web directamente. Todos cuentan con mantenimiento mensual, correcciones y backups diarios."
+          />
+        </ScrollReveal>
 
         <Grid container spacing={3.5}>
-          {PROJECTS.map((project) => (
+          {PROJECTS.map((project, index) => (
             <Grid item xs={12} md={6} key={project.id}>
+              <ScrollReveal delay={index * 70}>
               <Card
                 sx={(theme) => ({
                   height: '100%',
@@ -221,6 +225,7 @@ export function ProjectsSection() {
                   </Box>
                 </CardContent>
               </Card>
+              </ScrollReveal>
             </Grid>
           ))}
         </Grid>

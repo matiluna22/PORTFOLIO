@@ -16,20 +16,24 @@ import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
 import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined';
 import { COMPLEMENTARY_STACK, TECH_BENEFITS } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
+import { ScrollReveal } from './ScrollReveal';
 
 export function StackSection() {
   return (
     <Box id="stack" component="section" sx={{ py: { xs: 8, md: 11 } }}>
       <Container maxWidth="lg">
-        <SectionHeader
-          eyebrow="// tecnología con propósito"
-          title="Por qué usamos TypeScript + React + MUI"
-          description="No elegimos herramientas por moda. Esta combinación ofrece estabilidad, velocidad de carga, diseño profesional y costos de mantenimiento bajos para cualquier empresa."
-        />
+        <ScrollReveal>
+          <SectionHeader
+            eyebrow="// tecnología con propósito"
+            title="Por qué usamos TypeScript + React + MUI"
+            description="No elegimos herramientas por moda. Esta combinación ofrece estabilidad, velocidad de carga, diseño profesional y costos de mantenimiento bajos para cualquier empresa."
+          />
+        </ScrollReveal>
 
         <Grid container spacing={3}>
-          {TECH_BENEFITS.map((tech) => (
+          {TECH_BENEFITS.map((tech, index) => (
             <Grid item xs={12} md={4} key={tech.id}>
+              <ScrollReveal delay={index * 60}>
               <Card
                 sx={{
                   height: '100%',
@@ -93,10 +97,12 @@ export function StackSection() {
                   </Box>
                 </CardContent>
               </Card>
+              </ScrollReveal>
             </Grid>
           ))}
         </Grid>
 
+        <ScrollReveal delay={80}>
         <Paper
           elevation={0}
           sx={{
@@ -144,6 +150,7 @@ export function StackSection() {
             </Stack>
           </Stack>
         </Paper>
+        </ScrollReveal>
       </Container>
     </Box>
   );

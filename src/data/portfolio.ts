@@ -10,15 +10,17 @@ import type {
 } from '../types/portfolio';
 
 export const BRAND = {
-  name: 'ByteMax Web Design & Development',
-  shortMark: 'ByteMax',
+  name: 'Gotei Code - Web Design & Development',
+  shortMark: 'Gotei Code',
   tagline: 'Web Design & Development',
-  role: 'Programador Vibecoder · Desarrollo Web a Medida',
+  ownerName: 'Matias Luna',
+  ownerBio: 'Desarrollador web 100% personalizado - Estudiante en Analista de Sistemas',
+  avatarImage: './avatar.jpg',
+  role: 'Programador Vibecoder · Desarrollador Web a Medida',
   location: 'Santa Fe, Argentina',
-  heroEyebrow: '// disponible para proyectos y equipos',
-  heroTitle: 'Desarrollo web personalizado con ingeniería clara y soporte real',
+  heroTitle: 'Diseño y Desarrollo de diseños web',
   heroDescription:
-    'Soy programador vibecoder: combino velocidad asistida por IA con análisis de requerimientos previo, arquitectura ordenada en TypeScript + React + MUI y acompañamiento técnico continuo después del lanzamiento.',
+    'Soy programador vibecoder: combino velocidad asistida por agentes de ia, con análisis de requerimientos previo, arquitectura ordenada en TypeScript + React + MUI y acompañamiento técnico continuo después del lanzamiento.',
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -32,7 +34,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const HERO_METRICS = [
   { value: '100%', label: 'Servicio personalizado' },
-  { value: 'Diarios', label: 'Backups automatizados' },
+  { value: 'Backups', label: 'Diarios automatizados' },
   { value: 'Mensual', label: 'Mantenimiento y soporte' },
   { value: 'TS + React', label: 'Stack moderno con MUI' },
 ];
@@ -319,7 +321,7 @@ export const CONTACT_LINKS: ContactLink[] = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    value: 'linkedin.com/in/bytemax-dev',
+    value: 'https://www.linkedin.com/in/matias-luna-03a576459/',
     href: 'https://linkedin.com',
     note: 'Perfil profesional para empresas y recruiters.',
   },

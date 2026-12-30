@@ -1,20 +1,10 @@
 import { Box, Button, Chip, Container, Divider, Grid, Paper, Stack, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import TerminalIcon from '@mui/icons-material/Terminal';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
 import { BRAND, HERO_METRICS } from '../data/portfolio';
 import { MONO_FONT } from '../theme/theme';
-
-const TERMINAL_LINES = [
-  { key: 'brand', value: '"ByteMax Web Design & Dev"' },
-  { key: 'profile', value: '"Vibecoder · Full-Cycle Web"' },
-  { key: 'stack', value: '["TypeScript", "React", "MUI"]' },
-  { key: 'workflow', value: '"PO → UX → DBA → Dev → Guardian"' },
-  { key: 'service', value: '"100% personalizado + soporte"' },
-  { key: 'ops', value: '"Correos corporativos · Backups diarios"' },
-];
 
 export function HeroSection() {
   return (
@@ -41,7 +31,7 @@ export function HeroSection() {
               <Stack direction="row" spacing={1.2} flexWrap="wrap" useFlexGap alignItems="center">
                 <Chip
                   icon={<VerifiedOutlinedIcon />}
-                  label={BRAND.heroEyebrow}
+                  label={BRAND.role}
                   size="small"
                   color="primary"
                   variant="outlined"
@@ -92,60 +82,64 @@ export function HeroSection() {
             <Paper
               elevation={0}
               sx={(theme) => ({
-                borderRadius: 3,
-                overflow: 'hidden',
-                backgroundColor: theme.palette.surface.code,
-                border: `1px solid ${alpha(theme.palette.primary.main, 0.25)}`,
+                p: { xs: 3, sm: 3.5 },
+                borderRadius: 4,
+                textAlign: 'center',
+                backgroundColor: theme.palette.background.paper,
+                border: `1px solid ${alpha(theme.palette.primary.main, 0.28)}`,
                 boxShadow:
                   theme.palette.mode === 'dark'
-                    ? `0 24px 60px ${alpha('#000000', 0.45)}`
-                    : `0 20px 50px ${alpha('#0F172A', 0.14)}`,
+                    ? `0 24px 60px ${alpha('#000000', 0.45)}, 0 0 40px ${alpha(theme.palette.primary.main, 0.12)}`
+                    : `0 20px 50px ${alpha('#0F172A', 0.12)}`,
               })}
             >
-              <Stack
-                direction="row"
-                alignItems="center"
-                justifyContent="space-between"
+              <Box
+                sx={(theme) => ({
+                  width: { xs: 210, sm: 250 },
+                  height: { xs: 210, sm: 250 },
+                  mx: 'auto',
+                  mb: 2.5,
+                  borderRadius: 3.5,
+                  p: 0.6,
+                  background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
+                })}
+              >
+                <Box
+                  component="img"
+                  src={BRAND.avatarImage}
+                  alt={`Logo y retrato de ${BRAND.ownerName}`}
+                  sx={{
+                    width: '100%',
+                    height: '100%',
+                    display: 'block',
+                    objectFit: 'cover',
+                    objectPosition: 'center top',
+                    borderRadius: 3,
+                  }}
+                />
+              </Box>
+
+              <Typography variant="h4" sx={{ fontWeight: 800, letterSpacing: '-0.02em', mb: 0.75 }}>
+                {BRAND.ownerName}
+              </Typography>
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ maxWidth: 320, mx: 'auto', mb: 2, fontSize: '0.95rem', lineHeight: 1.55 }}
+              >
+                {BRAND.ownerBio}
+              </Typography>
+              <Typography
+                variant="caption"
                 sx={{
-                  px: 2,
-                  py: 1.4,
-                  borderBottom: '1px solid rgba(148, 163, 184, 0.18)',
+                  fontFamily: MONO_FONT,
+                  color: 'primary.main',
+                  fontWeight: 600,
+                  letterSpacing: '0.02em',
                 }}
               >
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <TerminalIcon sx={{ fontSize: 16, color: 'primary.light' }} />
-                  <Typography sx={{ fontFamily: MONO_FONT, fontSize: '0.78rem', color: 'grey.300' }}>
-                    bytemax.config.ts
-                  </Typography>
-                </Stack>
-                <Stack direction="row" spacing={0.8}>
-                  <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: 'error.main', opacity: 0.8 }} />
-                  <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: 'warning.main', opacity: 0.8 }} />
-                  <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: 'success.main', opacity: 0.8 }} />
-                </Stack>
-              </Stack>
-
-              <Box sx={{ p: { xs: 2.5, sm: 3 }, fontFamily: MONO_FONT, fontSize: '0.84rem', lineHeight: 1.9 }}>
-                <Typography component="div" sx={{ fontFamily: 'inherit', fontSize: 'inherit', color: 'grey.400' }}>
-                  <Box component="span" sx={{ color: 'primary.light' }}>export const</Box>{' '}
-                  <Box component="span" sx={{ color: 'grey.100' }}>studio</Box> = {'{'}
-                </Typography>
-                {TERMINAL_LINES.map((line) => (
-                  <Typography
-                    key={line.key}
-                    component="div"
-                    sx={{ fontFamily: 'inherit', fontSize: 'inherit', pl: 2 }}
-                  >
-                    <Box component="span" sx={{ color: 'secondary.light' }}>{line.key}</Box>
-                    <Box component="span" sx={{ color: 'grey.400' }}>: </Box>
-                    <Box component="span" sx={{ color: 'grey.100' }}>{line.value}</Box>
-                    <Box component="span" sx={{ color: 'grey.500' }}>,</Box>
-                  </Typography>
-                ))}
-                <Typography component="div" sx={{ fontFamily: 'inherit', fontSize: 'inherit', color: 'grey.400' }}>
-                  {'}'} <Box component="span" sx={{ color: 'primary.light' }}>as const</Box>;
-                </Typography>
-              </Box>
+                {BRAND.name}
+              </Typography>
             </Paper>
           </Grid>
         </Grid>

@@ -22,6 +22,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { BRAND, NAV_ITEMS } from '../data/portfolio';
 import { MONO_FONT } from '../theme/theme';
 import type { ColorMode } from '../types/portfolio';
+import { HollowMaskLogo } from './HollowMaskLogo';
 
 interface NavbarProps {
   mode: ColorMode;
@@ -44,40 +45,52 @@ export function Navbar({ mode, onToggleMode }: NavbarProps) {
         })}
       >
         <Container maxWidth="lg">
-          <Toolbar disableGutters sx={{ minHeight: 72, justifyContent: 'space-between' }}>
+          <Toolbar disableGutters sx={{ minHeight: 78, justifyContent: 'space-between' }}>
             <Box
               component="a"
               href="#inicio"
               sx={{
                 display: 'inline-flex',
-                flexDirection: 'column',
-                lineHeight: 1.05,
+                alignItems: 'center',
+                gap: 1.4,
                 textDecoration: 'none',
                 color: 'text.primary',
+                '&:hover .brand-mask': {
+                  transform: 'scale(1.08) rotate(-5deg)',
+                },
               }}
             >
-              <Typography
-                component="span"
-                sx={{
-                  fontWeight: 800,
-                  fontSize: '1.22rem',
-                  letterSpacing: '-0.03em',
-                }}
-              >
-                {BRAND.shortMark}
-              </Typography>
-              <Typography
-                component="span"
-                sx={{
-                  fontFamily: MONO_FONT,
-                  fontSize: '0.68rem',
-                  fontWeight: 500,
-                  color: 'primary.main',
-                  letterSpacing: '0.02em',
-                }}
-              >
-                {BRAND.tagline}
-              </Typography>
+              <Box className="brand-mask" sx={{ transition: 'transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1)' }}>
+                <HollowMaskLogo size={46} />
+              </Box>
+              <Box sx={{ display: 'flex', flexDirection: 'column', lineHeight: 1.04 }}>
+                <Typography
+                  component="span"
+                  sx={(theme) => ({
+                    fontWeight: 800,
+                    fontSize: { xs: '1.38rem', sm: '1.62rem' },
+                    letterSpacing: '-0.03em',
+                    textTransform: 'uppercase',
+                    background: `linear-gradient(90deg, ${theme.palette.primary.main} 0%, ${theme.palette.secondary.main} 100%)`,
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                  })}
+                >
+                  {BRAND.shortMark}
+                </Typography>
+                <Typography
+                  component="span"
+                  sx={{
+                    fontFamily: MONO_FONT,
+                    fontSize: '0.68rem',
+                    fontWeight: 500,
+                    color: 'text.secondary',
+                    letterSpacing: '0.04em',
+                  }}
+                >
+                  {BRAND.tagline}
+                </Typography>
+              </Box>
             </Box>
 
             <Stack

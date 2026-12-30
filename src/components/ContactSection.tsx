@@ -6,6 +6,7 @@ import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded';
 import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
 import { CONTACT_LINKS } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
+import { ScrollReveal } from './ScrollReveal';
 
 function getContactIcon(id: string) {
   if (id === 'email') return <MailOutlineRoundedIcon />;
@@ -26,6 +27,7 @@ export function ContactSection() {
       }}
     >
       <Container maxWidth="lg">
+        <ScrollReveal>
         <Paper
           elevation={0}
           sx={(theme) => ({
@@ -113,6 +115,7 @@ export function ContactSection() {
             </Button>
           </Stack>
         </Paper>
+        </ScrollReveal>
       </Container>
     </Box>
   );
