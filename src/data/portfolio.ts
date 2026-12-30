@@ -301,7 +301,6 @@ export const EDUCATION: EducationItem[] = [
   },
 ];
 
-// Reemplazá estos valores por tus datos reales de contacto antes de publicar.
 export const CONTACT_LINKS: ContactLink[] = [
   {
     id: 'email',

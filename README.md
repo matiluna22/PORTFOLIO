@@ -1,9 +1,9 @@
-# ByteMax Web Design & Development — Portfolio
+# Gotei Code - Web Design & Development — Portfolio
 
 Portfolio profesional creado con **TypeScript + React + MUI (Material UI)** y **Vite**, listo para publicarse gratis en **GitHub Pages**.
 
 ## Qué incluye
-- **Hero** con presentación de `ByteMax Web Design & Development` como programador vibecoder y resumen ejecutivo.
+- **Hero** con presentación de `Gotei Code - Web Design & Development` como programador vibecoder y resumen ejecutivo.
 - **Servicios 100% personalizados**: análisis de requerimientos, desarrollo web a medida, mantenimiento mensual y correcciones, administración de correos corporativos y backups diarios.
 - **Proyectos finalizados**: `cebymlab.com.ar` (Laboratorio CEBYM) y `rutaligera.com` (Ruta Ligera), con vista previa interactiva que lleva directo a cada sitio web.
 - **Por qué TypeScript + React + MUI**: explicación clara del significado y beneficios concretos para empresas.
@@ -37,7 +37,7 @@ npm run build
    ```bash
    git init
    git add .
-   git commit -m "feat: initial ByteMax portfolio"
+   git commit -m "feat: initial Gotei Code portfolio"
    git branch -M main
    git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
    git push -u origin main
